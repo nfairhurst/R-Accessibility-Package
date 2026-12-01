@@ -1,0 +1,25 @@
+Package: stataccess
+Title: Accessible Statistical Graphics in R
+Version: 0.1.0
+Authors@R: c(
+    person("Nathan", "Fairhurst",
+           email = "nfairhurst@student.bridgew.edu",
+           role = c("aut", "cre")),
+    person("Sven", "Engelbrecht",
+           email = "sengelbrecht@student.bridgew.edu",
+           role = "aut")
+    )
+Description: Provides tools for making ggplot2 visualizations
+    more accessible. Includes plain-language plot explanations,
+    Braille-compatible text output, and colorblind-friendly
+    visualization options.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1
+Imports: 
+    ggplot2,
+    rlang
+Suggests: 
+    rstudioapi,
+    testthat
