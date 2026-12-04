@@ -13,6 +13,7 @@ Description: Provides tools for making ggplot2 visualizations
     more accessible. Includes plain-language plot explanations,
     Braille-compatible text output, and colorblind-friendly
     visualization options.
+URL: https://github.com/nfairhurst/R-Accessibility-Package
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
