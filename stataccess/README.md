@@ -256,22 +256,21 @@ https://www.nvaccess.org/download/
 
 ### Demonstrating Braille Output
 
-1. Install NVDA on Windows.
-2. Open NVDA.
-3. Open **NVDA Menu > Tools > Braille Viewer**.
-4. Open RStudio and load `stataccess`.
-5. Create a graph using `ggplot2`.
-6. Run `accessible_plot()` using `mode = "braille"` or `mode = "both"`.
-7. Navigate to the text description in the R Console.
-8. Use NVDA to read the description and observe the Braille output.
+1. Install and open NVDA on Windows.
+2. Open **NVDA Menu > Tools > Braille Viewer**.
+3. Open RStudio and load `stataccess`.
+4. Create a graph using `ggplot2`.
+5. Run `accessible_plot()` using `mode = "braille"` or `mode = "both"`.
+6. Navigate to the description in the R Console.
+7. Use NVDA to read the description and observe the Braille output.
 
-Braille Viewer behavior depends on NVDA's focus and output settings. Console reading may not be as reliable as reading text in an editor.
+Braille Viewer behavior depends on NVDA's focus and output settings. Reading Console text may not be as reliable as reading text in an editor.
 
 A physical Braille display is not required to use NVDA's Braille Viewer.
 
 **Important:** The package provides Braille-compatible text output. It does not implement Braille keyboard input or tactile graphics.
 
-NVDA is not required to install `stataccess` or use its other features.
+NVDA is optional and is not required to install `stataccess` or use its other features.
 
 ## Dependencies
 

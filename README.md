@@ -1,53 +1,274 @@
-
-# Stataccess Package
+# stataccess
 
 ### An R Package for Accessible Statistical Visualizations
 
-`stataccess` is an R package designed to make statistical graphics more accessible to individuals with visual impairments, including blindness, low vision, and color-vision deficiencies.
+`stataccess` is an R package designed to make statistical graphs easier to understand and more accessible to individuals with visual impairments.
 
-This package is being developed as part of a Statistical Programming course.
+This package was developed for a Statistical Programming course at Bridgewater State University.
 
 ## Features
 
-The package will include two main functions:
+The package contains two main functions: `explain_plot()` and `accessible_plot()`.
 
-### `describe_plot()`
-- Generates plain-language descriptions of ggplot2 visualizations.
-- Provides basic descriptive statistics.
-- Produces text intended for use with screen readers and Braille displays.
+### 1. explain_plot()
 
-### `accessible_plot()`
-- Improves graph readability for individuals with low vision.
-- Provides colorblind-friendly visualization options.
-- Allows users to customize accessibility settings.
+The `explain_plot()` function explains how a ggplot2 graph was created.
+
+Features include:
+
+- Identifies the type of graph.
+- Explains the variables used in the graph.
+- Describes the graph's labels and construction.
+- Provides step-by-step explanations of visualizations.
+- Supports larger text for improved readability.
+- Includes light and dark display modes in RStudio's Viewer.
+
+### 2. accessible_plot()
+
+The `accessible_plot()` function improves the accessibility of ggplot2 graphs.
+
+Features include:
+
+- Adds alternative text descriptions to graphs.
+- Provides Braille-compatible text output.
+- Applies colorblind-friendly Cividis color palettes.
+- Supports discrete and continuous color scales.
+- Combines visual and text accessibility features.
+
+Available modes:
+
+- `"braille"` - Adds a text description for screen readers and Braille output.
+- `"colorblind"` - Applies a colorblind-friendly palette.
+- `"both"` - Combines Braille-compatible text with colorblind-friendly colors.
 
 ## Installation
 
-The package is currently under development.
+Install the package directly from GitHub.
 
-Once published on GitHub, it can be installed using:
+First, install the `remotes` package:
 
 ```r
 install.packages("remotes")
-remotes::install_github("USERNAME/stataccess")
 ```
 
-## Technologies
+Then install `stataccess`:
 
-- R
-- ggplot2
-- roxygen2
-- testthat
+```r
+remotes::install_github("nfairhurst/R-Accessibility-Package/stataccess")
+```
 
-## Future Development
+Load the package:
 
-Future improvements may include support for additional graph types, enhanced screen-reader compatibility, and more accessibility options for statistical analysis.
+```r
+library(stataccess)
+```
+
+The R package is located in the `stataccess` subfolder of this GitHub repository.
+
+## Example Usage
+
+### Create a Regular Graph
+
+```r
+library(ggplot2)
+library(stataccess)
+
+p <- ggplot(mtcars, aes(
+  x = wt,
+  y = mpg,
+  colour = factor(cyl)
+)) +
+  geom_point(size = 3) +
+  labs(
+    title = "Vehicle Weight and Fuel Economy",
+    x = "Weight",
+    y = "Miles per Gallon",
+    colour = "Cylinders"
+  )
+
+print(p)
+```
+
+### Explain the Graph
+
+Use `explain_plot()` to generate a description of how the graph was created.
+
+```r
+explain_plot(p)
+```
+
+The explanation includes information about the graph type, variables, labels, and visual elements.
+
+### Larger Text
+
+Increase the text size in RStudio's Viewer:
+
+```r
+explain_plot(
+  p,
+  viewer = TRUE,
+  font_size = 28
+)
+```
+
+Increase the text size on the graph:
+
+```r
+explain_plot(
+  p,
+  viewer = FALSE,
+  plot_text_size = 22
+)
+```
+
+### Dark Mode
+
+Display the graph explanation using dark mode:
+
+```r
+explain_plot(
+  p,
+  viewer = TRUE,
+  font_size = 28,
+  dark = TRUE
+)
+```
+
+### Colorblind-Friendly Graph
+
+Use `accessible_plot()` to apply a colorblind-friendly color palette.
+
+```r
+p_color <- accessible_plot(
+  p,
+  mode = "colorblind"
+)
+
+print(p_color)
+```
+
+This applies the Cividis color palette to improve color accessibility.
+
+### Continuous Color Scales
+
+The package also supports continuous numerical color scales.
+
+```r
+p_continuous <- ggplot(
+  mtcars,
+  aes(wt, mpg, colour = hp)
+) +
+  geom_point(size = 3) +
+  labs(
+    title = "Vehicle Weight and MPG",
+    x = "Weight",
+    y = "Miles per Gallon",
+    colour = "Horsepower"
+  )
+
+p_continuous_accessible <- accessible_plot(
+  p_continuous,
+  mode = "colorblind",
+  colour_type = "continuous"
+)
+
+print(p_continuous_accessible)
+```
+
+### Braille-Compatible Description
+
+The `accessible_plot()` function can add alternative text to a graph for screen-reader and Braille accessibility.
+
+```r
+description <- paste(
+  "This scatterplot compares vehicle weight",
+  "and fuel efficiency.",
+  "There are 32 observations.",
+  "Heavier vehicles generally have lower",
+  "fuel efficiency."
+)
+
+p_braille <- accessible_plot(
+  p,
+  text = description,
+  mode = "braille"
+)
+
+print(p_braille)
+```
+
+The text description is attached to the graph and printed in the R Console.
+
+### Both Accessibility Modes
+
+Use `"both"` to apply colorblind-friendly colors and attach a Braille-compatible text description.
+
+```r
+p_both <- accessible_plot(
+  p,
+  text = description,
+  mode = "both"
+)
+
+print(p_both)
+```
+
+This allows users to benefit from both accessibility features at the same time.
+
+## NVDA and Braille Accessibility
+
+Braille-compatible text output has been tested on Windows using NVDA (NonVisual Desktop Access).
+
+NVDA is free screen-reading software that supports Braille displays and includes a Braille Viewer.
+
+**Download NVDA:**
+
+https://www.nvaccess.org/download/
+
+### How to Demonstrate Braille Output
+
+1. Install NVDA on Windows.
+2. Open NVDA.
+3. Open **NVDA Menu > Tools > Braille Viewer**.
+4. Open RStudio and load `stataccess`.
+5. Create a ggplot2 graph.
+6. Run `accessible_plot()` using `mode = "braille"` or `mode = "both"`.
+7. Navigate to the text description in the RStudio Console.
+8. Use NVDA to read the description and observe the Braille output.
+
+Braille Viewer behavior depends on NVDA's focus and output settings.
+
+A physical Braille display is not required to use NVDA's Braille Viewer.
+
+**Important:** The package provides Braille-compatible text output. It does not implement Braille keyboard input or tactile graphics.
+
+NVDA is not required to install `stataccess` or use its other features.
+
+## Dependencies
+
+Required R packages:
+
+- `ggplot2`
+- `rlang`
+
+Optional R packages:
+
+- `rstudioapi`
+- `testthat` (for package testing)
+
+External accessibility software:
+
+- NVDA (optional, for the demonstrated Braille workflow on Windows)
 
 ## Authors
 
 - Nathan Fairhurst
 - Sven Engelbrecht
 
+Bridgewater State University
+
 ## Project Status
 
-**Version 0.1.0 — Under Development**
+**Version 0.1.0**
+
+Developed as part of a Statistical Programming course at Bridgewater State University.

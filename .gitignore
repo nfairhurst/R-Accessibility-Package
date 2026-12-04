@@ -48,3 +48,7 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
+
+# Braille testing files
+braille_test.txt
+braille_description.txt
