@@ -4,13 +4,7 @@
 \alias{accessible_plot}
 \title{Make Plots Accessible}
 \usage{
-accessible_plot(
-  plot,
-  text = NULL,
-  mode = "both",
-  colour_type = "discrete",
-  open_text = FALSE
-)
+accessible_plot(plot, text = NULL, mode = "both", colour_type = "discrete")
 }
 \arguments{
 \item{plot}{A ggplot object.}
@@ -20,8 +14,6 @@ accessible_plot(
 \item{mode}{"braille", "colorblind", or "both".}
 
 \item{colour_type}{"discrete" or "continuous".}
-
-\item{open_text}{Open the text in RStudio if TRUE.}
 }
 \value{
 An updated ggplot.

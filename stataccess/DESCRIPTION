@@ -7,7 +7,7 @@ Authors@R: c(
            role = c("aut", "cre")),
     person("Sven", "Engelbrecht",
            email = "sengelbrecht@student.bridgew.edu",
-           role = "aut")
+           role = "aut" , "cre")
     )
 Description: Provides tools for making ggplot2 visualizations
     more accessible. Includes plain-language plot explanations,

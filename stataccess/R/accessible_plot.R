@@ -7,29 +7,22 @@
 #' @param text Description of the plot.
 #' @param mode "braille", "colorblind", or "both".
 #' @param colour_type "discrete" or "continuous".
-#' @param open_text Open the text in RStudio if TRUE.
 #' @return An updated ggplot.
 #' @export
 
 accessible_plot <- function(plot, text = NULL, mode = "both",
-                            colour_type = "discrete",
-                            open_text = FALSE) {
+                            colour_type = "discrete") {
 
-  # Check plot
+  # Check that the plot is a ggplot
   if (!inherits(plot, "ggplot")) {
     stop("'plot' must be a ggplot object.")
   }
 
-  # Check options
+  # Check the selected modes
   mode <- match.arg(mode, c("both", "braille", "colorblind"))
   colour_type <- match.arg(colour_type, c("discrete", "continuous"))
 
-  if (!is.logical(open_text) || length(open_text) != 1 ||
-      is.na(open_text)) {
-    stop("'open_text' must be TRUE or FALSE.")
-  }
-
-  # Braille text
+  # Add Braille-compatible text
   if (mode %in% c("both", "braille")) {
 
     if (is.null(text)) {
@@ -41,27 +34,14 @@ accessible_plot <- function(plot, text = NULL, mode = "both",
       stop("Provide non-empty text for Braille mode.")
     }
 
+    # Attach the description to the plot
     plot <- plot + ggplot2::labs(alt = text)
+
+    # Display the description in the Console
     cat(text, "\n", sep = "")
-
-    # Open text only if requested
-    if (open_text) {
-
-      if (interactive() &&
-          requireNamespace("rstudioapi", quietly = TRUE) &&
-          rstudioapi::isAvailable()) {
-
-        text_file <- tempfile(fileext = ".txt")
-        writeLines(text, text_file)
-        rstudioapi::navigateToFile(text_file)
-
-      } else {
-        warning("Opening text requires RStudio and rstudioapi.")
-      }
-    }
   }
 
-  # Colorblind colors
+  # Apply colorblind-friendly colors
   if (mode %in% c("both", "colorblind")) {
 
     if (colour_type == "discrete") {

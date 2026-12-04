@@ -1,9 +1,11 @@
+
 test_that("accessible_plot returns a ggplot", {
 
   p <- ggplot2::ggplot(
     mtcars,
     ggplot2::aes(wt, mpg)
-  ) + ggplot2::geom_point()
+  ) +
+    ggplot2::geom_point()
 
   result <- accessible_plot(
     p,
@@ -20,7 +22,8 @@ test_that("braille mode adds text", {
   p <- ggplot2::ggplot(
     mtcars,
     ggplot2::aes(wt, mpg)
-  ) + ggplot2::geom_point()
+  ) +
+    ggplot2::geom_point()
 
   result <- accessible_plot(
     p,
@@ -43,6 +46,7 @@ test_that("invalid input produces an error", {
 
 })
 
+
 test_that("colorblind mode changes plot colors", {
 
   p <- ggplot2::ggplot(
@@ -64,33 +68,33 @@ test_that("colorblind mode changes plot colors", {
 
 })
 
-test_that("open_text is optional", {
+
+test_that("both modes work together", {
 
   p <- ggplot2::ggplot(
     mtcars,
-    ggplot2::aes(wt, mpg)
+    ggplot2::aes(wt, mpg, colour = factor(cyl))
   ) +
     ggplot2::geom_point()
 
   result <- accessible_plot(
     p,
     text = "Scatterplot of weight and MPG.",
-    mode = "braille",
-    open_text = FALSE
+    mode = "both"
   )
 
-  expect_s3_class(result, "ggplot")
-
+  # Check the description
   expect_equal(
     ggplot2::get_alt_text(result),
     "Scatterplot of weight and MPG."
   )
 
-  expect_error(
-    accessible_plot(
-      p,
-      text = "Test",
-      open_text = "yes"
-    )
+  # Check the colorblind palette
+  expect_false(
+    is.null(result$scales$get_scales("colour"))
   )
+
+  # Check the result is still a ggplot
+  expect_s3_class(result, "ggplot")
+
 })

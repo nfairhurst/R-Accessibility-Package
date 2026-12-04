@@ -213,18 +213,12 @@ describe_scales <- function(p, flipped) {
                          paste0("a ", tr$name, " transformation"))
       out <- c(out, paste0("Draw the ", axis, " on ", tr_words, "."))
     }
-    # Work out which palette was used. Older ggplot2 versions store the
-    # name in the class or scale_name; newer ones store the call that made it
-    pal_name  <- class(s)[1]
-    scale_call <- if (!is.null(s$call)) paste(deparse(s$call), collapse = "") else ""
-    is_viridis <- grepl("Viridis", pal_name) || grepl("viridis", scale_call) ||
-      identical(s$scale_name, "viridis_d") || identical(s$scale_name, "viridis_c")
-    is_manual  <- grepl("Manual", pal_name) || grepl("manual", scale_call) ||
-      identical(s$scale_name, "manual")
-    if (is_viridis) {
+    pal_name <- class(s)[1]
+    if (grepl("Viridis", pal_name) || identical(s$scale_name, "viridis_d") ||
+        identical(s$scale_name, "viridis_c")) {
       out <- c(out, paste0("Use the viridis palette for the ", axis,
                            ", which stays readable for colourblind viewers."))
-    } else if (is_manual) {
+    } else if (grepl("Manual", pal_name) || identical(s$scale_name, "manual")) {
       out <- c(out, paste0("Use hand-picked colours for the ", axis, "."))
     }
   }
@@ -289,6 +283,8 @@ describe_theme <- function(p) {
 }
 
 # Where a reference line sits
+
+# Where a reference line sits
 describe_refline <- function(geom, l, flipped) {
   d <- l$data
   fmt <- function(v) paste(format(v), collapse = ", ")
@@ -322,22 +318,21 @@ describe_layer_data <- function(l, data) {
 # ---- Main function ---------------------------------------------------------
 
 
+
 #' Explain a ggplot in plain language
 #'
-#' Shows a ggplot together with a numbered, plain-language recap of how it
-#' was built. In RStudio it opens as a large-text page in the Viewer; in
-#' scripts and knitted reports the recap is printed in the console instead.
+#' Prints a numbered, plain-language recap of how a ggplot was built.
+#' With `viewer = TRUE`, shows the plot and recap together in large text.
 #'
 #' @param p A ggplot object.
-#' @param viewer Show the recap as a large-text page in RStudio's Viewer.
-#'   Defaults to `TRUE` in interactive sessions and `FALSE` when knitting or
-#'   running scripts.
+#' @param viewer Show the recap in RStudio's Viewer pane instead of the console.
 #' @param font_size Text size in pixels for the Viewer page.
 #' @param dark Use white text on a black background in the Viewer page.
 #' @param plot_text_size Optional text size for the plot itself.
 #' @return The plot, invisibly.
 #' @export
-explain_plot <- function(p, viewer = interactive(), font_size = 22, dark = FALSE,
+
+explain_plot <- function(p, viewer = FALSE, font_size = 22, dark = FALSE,
                          plot_text_size = NULL) {
   stopifnot(inherits(p, "ggplot"))
   data    <- plot_data(p)
@@ -387,6 +382,12 @@ explain_plot <- function(p, viewer = interactive(), font_size = 22, dark = FALSE
 
   steps <- c(steps, describe_coord(p), describe_scales(p, flipped),
              describe_labels(p, flipped), describe_theme(p))
+
+  if (viewer) {
+    view_recap(steps, font_size = font_size, dark = dark)
+  } else {
+    print_recap(steps)
+  }
 
   if (!is.null(plot_text_size)) p <- big_text(p, plot_text_size)
   title <- chart_type(p)
