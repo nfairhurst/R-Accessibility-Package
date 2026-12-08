@@ -8,13 +8,20 @@
 \description{
 Provides tools for making ggplot2 visualizations more accessible. Includes plain-language plot explanations, Braille-compatible text output, and colorblind-friendly visualization options.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/nfairhurst/R-Accessibility-Package}
+}
+
+}
 \author{
 \strong{Maintainer}: Nathan Fairhurst \email{nfairhurst@student.bridgew.edu}
 
 Authors:
 \itemize{
   \item Nathan Fairhurst \email{nfairhurst@student.bridgew.edu}
-  \item Sven cre Engelbrecht \email{sengelbrecht@student.bridgew.edu}
+  \item Sven Engelbrecht \email{sengelbrecht@student.bridgew.edu}
 }
 
 }

@@ -83,7 +83,7 @@ describe_mappings <- function(mapping, data, flipped, pie = FALSE) {
   if (length(mapping) == 0) return(NULL)#if mapping is empty function ends and returns NULL
   #example if geom_point() is empty it does nothing with it
   m <- vapply(mapping, rlang::as_label, character(1))#turns each mapping into simple text x = "whatever x is"
-  names(m)[names(m) == "color"] <- "colour"#ggplot can use both color and colour, for out functions use color is changed to color
+  names(m)[names(m) == "color"] <- "colour"#ggplot can use both color and colour, for out functions use color is changed to colour
   m <- m[!grepl('^".*"$', m)]#removes fixed text that is created for certain charts
   #example some pie charts come with x = "" which would remove the simple text generation
   if (length(m) == 0) return(NULL)#checks if mapping is empty after fixed text removed and returns NULL
@@ -92,7 +92,7 @@ describe_mappings <- function(mapping, data, flipped, pie = FALSE) {
 #example friendly_mapping("x", "displ")
                   MoreArgs = list(data = data, flipped = flipped))#ensures that the dataset and wheter or not ggplot is flipped variables
   #stay the same for each function call
-  if (pie && "y" %in% names(m)) {#if statement for pie charts to ensure the horizontal value is used to create the size of the pie slices
+  if (pie && "y" %in% names(m)) {#if statement for y setting the pie slices
     parts[names(m) == "y"] <- paste0("the size of each slice comes from ", friendly_var(m[["y"]]))
   }
   paste(parts, collapse = "; ")#joins all phrases with a ; between

@@ -263,7 +263,10 @@ p_braille <- accessible_plot(
   mode = "braille"
 )
 
+# This is ALT Text saved as an object for braille displays
 print(p_braille)
+# This is what is read on those displays
+ggplot2::get_alt_text(p_braille)
 
 # Confirm that the graph contains the description.
 stopifnot(
@@ -327,7 +330,6 @@ stopifnot(
 # The Braille Viewer may not follow Console text reliably.
 # Test this on your computer before presenting.
 #
-# No extra text files or tabs are created.
 
 p_nvda <- accessible_plot(
   p,

@@ -54,7 +54,7 @@ view_recap <- function(steps, p = NULL, title = NULL, font_size = 22, dark = FAL
   path <- file.path(tempdir(), "plot_recap.html")#where the page is saved
   writeLines(html, path)#writes the text into file
   viewer <- getOption("viewer")#retrieves option from Rstudio to open viewer
-  if (!is.null(viewer)) viewer(path) else utils::browseURL(path)#opens viewer if in rstudio, nothing otherwise
+  if (!is.null(viewer)) viewer(path) else utils::browseURL(path)#opens viewer if in rstudio, outside Rstudio in a webbrowser
   invisible(path)#returns the filepath but not shown, can be used to save file.
 }
 

@@ -6,7 +6,7 @@
 \usage{
 explain_plot(
   p,
-  viewer = FALSE,
+  viewer = interactive(),
   font_size = 22,
   dark = FALSE,
   plot_text_size = NULL
@@ -15,7 +15,9 @@ explain_plot(
 \arguments{
 \item{p}{A ggplot object.}
 
-\item{viewer}{Show the recap in RStudio's Viewer pane instead of the console.}
+\item{viewer}{Show the recap as a large-text page in RStudio's Viewer.
+Defaults to \code{TRUE} in interactive sessions and \code{FALSE} when knitting or
+running scripts.}
 
 \item{font_size}{Text size in pixels for the Viewer page.}
 
@@ -27,6 +29,7 @@ explain_plot(
 The plot, invisibly.
 }
 \description{
-Prints a numbered, plain-language recap of how a ggplot was built.
-With \code{viewer = TRUE}, shows the plot and recap together in large text.
+Shows a ggplot together with a numbered, plain-language recap of how it
+was built. In RStudio it opens as a large-text page in the Viewer; in
+scripts and knitted reports the recap is printed in the console instead.
 }
