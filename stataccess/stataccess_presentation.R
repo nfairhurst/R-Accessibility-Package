@@ -59,32 +59,10 @@ intersect(
   getNamespaceExports("stataccess")
 )
 
-
-# ---- HELPER: DISPLAY EXPLANATIONS ONCE ------------------------------------
-# Our partner's function sometimes prints the recap twice.
-# This helper removes the duplicate from the presentation output.
-# It does not change the package itself.
-
-show_explanation_once <- function(plot, ...) {
-
-  output <- capture.output(
-    explain_plot(plot, viewer = FALSE, ...)
-  )
-
-  starts <- which(trimws(output) == "Plot recap")
-
-  if (length(starts) > 1) {
-    output <- output[seq_len(starts[2] - 1)]
-  }
-
-  cat(paste(output, collapse = "\n"), "\n")
-}
-
-
 # ---- 3. EXPLAIN A SCATTERPLOT --------------------------------------------
 
 # Our first function explains how a graph was created.
-show_explanation_once(p)
+explain_plot(p, viewer = FALSE)
 
 
 # ---- 4. LARGE TEXT IN RSTUDIO VIEWER -------------------------------------
@@ -112,10 +90,7 @@ explain_plot(
 # ---- 6. ENLARGE THE GRAPH'S OWN TEXT -------------------------------------
 
 # Increase the text size on the graph itself.
-show_explanation_once(
-  p,
-  plot_text_size = 22
-)
+explain_plot(p, viewer = FALSE, plot_text_size = 22)
 
 
 # ---- 7. DIFFERENT GRAPH TYPES --------------------------------------------
@@ -131,7 +106,7 @@ p_hist <- ggplot(mtcars, aes(mpg)) +
   )
 
 print(p_hist)
-show_explanation_once(p_hist)
+explain_plot(p_hist, viewer = FALSE)
 
 
 # BOX PLOT
@@ -148,7 +123,7 @@ p_box <- ggplot(
   )
 
 print(p_box)
-show_explanation_once(p_box)
+explain_plot(p_box, viewer = FALSE)
 
 
 # BAR CHART
@@ -165,8 +140,23 @@ p_bar <- ggplot(
   )
 
 print(p_bar)
-show_explanation_once(p_bar)
+explain_plot(p_bar, viewer = FALSE)
 
+
+# ---- 7b. A MORE COMPLEX GRAPH --------------------------------------------
+
+# Trend line, panels, axis limits and legend position
+p_complex <- ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) +
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  facet_wrap(~ am) +
+  scale_y_continuous(limits = c(10, 35)) +
+  labs(title = "Weight and MPG by Transmission", colour = "Cylinders") +
+  theme(legend.position = "bottom")
+
+print(p_complex)
+explain_plot(p_complex, viewer = FALSE)# recap in the console
+explain_plot(p_complex, viewer = TRUE, font_size = 24)# and as the large-text page
 
 # ---- 8. COLORBLIND-FRIENDLY COLORS ---------------------------------------
 
@@ -181,6 +171,8 @@ p_color <- accessible_plot(
 
 print(p_color)
 
+#Our explain_plot() notices the colourblind palette added by accessible_plot()
+explain_plot(p_color, viewer = FALSE)
 
 # ---- 9. COLOR AND SHAPE ACCESSIBILITY ------------------------------------
 
